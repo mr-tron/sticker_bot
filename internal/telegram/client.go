@@ -6,10 +6,10 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"mime"
 	"net/http"
-	"path"
 	"strings"
+
+	"sticker_bot/internal/contenttype"
 )
 
 var ErrNotFound = errors.New("telegram sticker set not found")
@@ -117,14 +117,7 @@ func (c *Client) DownloadFile(ctx context.Context, filePath string) ([]byte, str
 	if err != nil {
 		return nil, "", err
 	}
-	contentType := resp.Header.Get("Content-Type")
-	if contentType == "" {
-		contentType = mime.TypeByExtension(path.Ext(filePath))
-	}
-	if contentType == "" {
-		contentType = "application/octet-stream"
-	}
-	return body, contentType, nil
+	return body, contenttype.Detect(filePath, resp.Header.Get("Content-Type"), body), nil
 }
 
 func (c *Client) postJSON(ctx context.Context, method string, payload any, out any) error {

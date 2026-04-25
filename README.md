@@ -23,9 +23,10 @@ Optional variables:
 
 ## HTTP API
 
-- `GET /stickerpack/{pack_name}` fetches and caches the sticker pack metadata and sticker blobs, then returns pack metadata plus a `stickers` list.
-- `GET /stickerpack/{pack_name}/{sticker_id}/file` returns the sticker file.
-- `GET /stickerpack/{pack_name}/{sticker_id}/thumbnail` returns the thumbnail if Telegram provided one.
+- `GET /` returns a small self-contained HTML usage page.
+- `GET /{pack_name}` fetches and caches the sticker pack metadata and sticker blobs, then returns pack metadata plus a `stickers` list.
+- `GET /{pack_name}/{sticker_id}/file` returns the sticker file.
+- `GET /{pack_name}/{sticker_id}/thumbnail` returns the thumbnail if Telegram provided one.
 
 `sticker_id` is Telegram's `file_unique_id`. It is stable enough for public URLs, while `file_id` can change and is kept internally for Telegram API calls.
 
