@@ -1,0 +1,4 @@
+###
+GET http://localhost:8080/stickerpack/fsdsgs    
+###
+GET http://localhost:8080/stickerpack/fsdsgs/AgADZkMAAg-XQUk/file
