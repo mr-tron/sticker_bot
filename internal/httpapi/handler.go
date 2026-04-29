@@ -241,6 +241,9 @@ GET https://stickers.from.tg/{pack_name}/{sticker_id}/file
 GET https://stickers.from.tg/{pack_name}/{sticker_id}/thumbnail</pre>
     <p>Open one sticker file directly: <a href="https://stickers.from.tg/TofPaintSafe/AgADfAEAAki6kgc/file">https://stickers.from.tg/TofPaintSafe/AgADfAEAAki6kgc/file</a></p>
 
+    <footer>
+      <p>Special thanks to Peskar for his assistance with the domain registration.</p>
+    </footer>
   </main>
 </body>
 </html>`))
